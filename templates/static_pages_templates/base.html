@@ -16,11 +16,23 @@
             <a href="/" class="text-xl font-bold">Django Master</a>
         </div>
         <nav class="flex-none">
-            <ul class="menu menu-horizontal px-1">
+            <ul class="menu menu-horizontal px-1 gap-2">
                 <li><a href="/">Home</a></li>
                 <li><a href="/about/">About</a></li>
                 <li><a href="/services/">Services</a></li>
                 <li><a href="/contact/">Contact</a></li>
+                
+                <div class="divider divider-horizontal mx-0"></div>
+
+                {% if user.is_authenticated %}
+                    <li class="flex items-center px-2 font-medium text-primary">
+                        Hi, {{ user.username }}
+                    </li>
+                    <li><a href="{% url 'logout' %}" class="btn btn-outline btn-error btn-sm">Logout</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}" class="btn btn-ghost btn-sm">Login</a></li>
+                    <li><a href="{% url 'register' %}" class="btn btn-primary btn-sm text-white">Register</a></li>
+                {% endif %}
             </ul>
         </nav>
     </header>
